@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11100e" />
+  <meta name="description" content="ELORA — a scent, a story, an experience. Discover a collection of considered fragrances." />
+  <title>ELORA — A scent. A story. An experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Elora home"><span class="wordmark-main">ELORA</span><span class="wordmark-sub">PARFUMS</span></a>
+    <nav class="top-actions">
+      <button class="text-button close-cabinet" id="cabinetToggle" type="button">CLOSE THE CABINET <span class="toggle-mark">↗</span></button>
+      <button class="cart-button" id="cartOpen" type="button" aria-label="Open shopping bag">BAG <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="cabinetSection">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">THE ART OF BEING REMEMBERED</p>
+        <h1 class="hero-title reveal">Some things<br>stay <em>with you.</em></h1>
+        <p class="hero-description reveal">Fragrance is more than a first impression.<br>It is the part of you that lingers.</p>
+        <a class="scroll-cue reveal" href="#collection"><span class="scroll-line"></span> DISCOVER THE COLLECTION</a>
+      </div>
+      <div class="cabinet-stage" id="cabinetStage">
+        <div class="cabinet-glow"></div>
+        <div class="cabinet">
+          <div class="cabinet-top"></div>
+          <div class="cabinet-interior">
+            <div class="cabinet-backlight"></div>
+            <div class="shelf shelf-one"></div><div class="shelf shelf-two"></div>
+            <div class="cabinet-label">THE ELORA COLLECTION <span>EST. MMXXIV</span></div>
+            <div class="cabinet-bottles" id="cabinetBottles">
+              <button class="cabinet-bottle active" data-product="serein" aria-label="Discover Serein"><span class="bottle-shape bottle-amber"><i></i></span><span class="bottle-caption">01 / SEREIN</span></button>
+              <button class="cabinet-bottle" data-product="solenne" aria-label="Discover Solenne"><span class="bottle-shape bottle-clear"><i></i></span><span class="bottle-caption">02 / SOLENNE</span></button>
+              <button class="cabinet-bottle" data-product="nocturne" aria-label="Discover Nocturne"><span class="bottle-shape bottle-smoke"><i></i></span><span class="bottle-caption">03 / NOCTURNE</span></button>
+              <button class="cabinet-bottle" data-product="figue" aria-label="Discover Figue"><span class="bottle-shape bottle-green"><i></i></span><span class="bottle-caption">04 / FIGUE</span></button>
+            </div>
+          </div>
+          <div class="cabinet-door door-left"><span class="door-inlay"></span><span class="door-knob"></span><span class="door-brand">E</span></div>
+          <div class="cabinet-door door-right"><span class="door-inlay"></span><span class="door-knob"></span><span class="door-brand">E</span></div>
+          <div class="cabinet-base"></div>
+        </div>
+        <div class="cabinet-floor"></div>
+        <p class="cabinet-hint" id="cabinetHint">SELECT A FRAGRANCE TO BEGIN <span>↓</span></p>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-rule"></span><span>04</span></div>
+    </section>
+
+    <section class="story-intro section-pad" id="story">
+      <div class="section-kicker"><span>THE FRAGRANCE JOURNEY</span><span id="storyProductIndex">01 — 04</span></div>
+      <div class="story-heading">
+        <div><p class="eyebrow">A CLOSER LOOK</p><h2>Every note has<br>a <em>beginning.</em></h2></div>
+        <div class="story-product">
+          <span class="mini-label">YOUR SELECTION</span>
+          <h3 id="selectedName">Serein</h3>
+          <p id="selectedNotes">Bergamot · White tea · Cedarwood</p>
+          <div class="story-price" id="selectedPrice">₹4,900 <span> / 50 ML</span></div>
+        </div>
+      </div>
+      <div class="purchase-strip">
+        <div><span class="mini-label">YOUR SIGNATURE, WAITING</span><p>50 ml · Eau de parfum</p></div>
+        <button class="button button-light add-to-bag" type="button">ADD TO BAG <span>＋</span></button>
+      </div>
+    </section>
+
+    <section class="chapters" aria-label="How the fragrance is made">
+      <article class="chapter chapter-dark">
+        <div class="chapter-image image-origin"><div class="image-shade"></div><span class="image-stamp">01 / ORIGIN</span></div>
+        <div class="chapter-copy"><p class="eyebrow">CHAPTER ONE — THE ORIGIN</p><span class="chapter-number">01</span><h2>It begins<br>with a <em>feeling.</em></h2><p id="originCopy">A quiet morning, the first light through an open window. We begin with a feeling, then search the world for the ingredients that can hold it.</p><span class="chapter-foot">THE FIRST IMPRESSION</span></div>
+      </article>
+      <article class="chapter chapter-reverse">
+        <div class="chapter-image image-ingredients"><div class="image-shade"></div><span class="image-stamp">02 / INGREDIENTS</span></div>
+        <div class="chapter-copy"><p class="eyebrow">CHAPTER TWO — THE INGREDIENTS</p><span class="chapter-number">02</span><h2>Nature,<br>in its <em>purest form.</em></h2><p id="ingredientsCopy">Rare botanicals, gathered for their character. Each ingredient is chosen not to overpower, but to find its place in a composition.</p><span class="chapter-foot">THE HEART OF THE SCENT</span></div>
+      </article>
+      <article class="chapter chapter-dark">
+        <div class="chapter-image image-craft"><div class="image-shade"></div><span class="image-stamp">03 / CRAFT</span></div>
+        <div class="chapter-copy"><p class="eyebrow">CHAPTER THREE — THE CRAFT</p><span class="chapter-number">03</span><h2>Balanced<br>by <em>hand.</em></h2><p id="craftCopy">Notes are layered, tested and given time. The art is knowing what to add — and what to leave beautifully unsaid.</p><span class="chapter-foot">THE ART OF COMPOSITION</span></div>
+      </article>
+      <article class="chapter chapter-reverse">
+        <div class="chapter-image image-bottle"><div class="image-shade"></div><span class="image-stamp">04 / THE FINISH</span></div>
+        <div class="chapter-copy"><p class="eyebrow">CHAPTER FOUR — THE FINISH</p><span class="chapter-number">04</span><h2>Made to<br>be <em>yours.</em></h2><p id="finishCopy">The final expression is bottled with care. Not made for everyone. Made to become part of someone's story.</p><span class="chapter-foot">THE MEMORY THAT REMAINS</span></div>
+      </article>
+    </section>
+
+    <section class="collection section-pad" id="collection">
+      <div class="collection-top"><div><p class="eyebrow">FIND YOUR SIGNATURE</p><h2>The collection,<br><em>unfolded.</em></h2></div><p class="collection-note">Four distinct expressions.<br>One considered point of view.</p></div>
+      <div class="product-grid" id="productGrid">
+        <button class="product-card selected" data-product="serein"><span class="product-visual visual-amber"><span class="product-bottle"><i></i></span><span class="product-number">01</span></span><span class="product-meta"><span><strong>Serein</strong><small>Fresh · Woody · Intimate</small></span><b>₹4,900</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
+        <button class="product-card" data-product="solenne"><span class="product-visual visual-clear"><span class="product-bottle"><i></i></span><span class="product-number">02</span></span><span class="product-meta"><span><strong>Solenne</strong><small>Floral · Soft · Luminous</small></span><b>₹5,200</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
+        <button class="product-card" data-product="nocturne"><span class="product-visual visual-smoke"><span class="product-bottle"><i></i></span><span class="product-number">03</span></span><span class="product-meta"><span><strong>Nocturne</strong><small>Amber · Spiced · Deep</small></span><b>₹5,500</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
+        <button class="product-card" data-product="figue"><span class="product-visual visual-green"><span class="product-bottle"><i></i></span><span class="product-number">04</span></span><span class="product-meta"><span><strong>Figue</strong><small>Green · Creamy · Earthy</small></span><b>₹4,700</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
+      </div>
+    </section>
+
+    <section class="closing section-pad">
+      <p class="eyebrow">ELORA — PARFUMS</p><h2>Leave a little<br><em>of you behind.</em></h2>
+      <a href="#cabinetSection" class="closing-link">RETURN TO THE CABINET <span>↑</span></a>
+      <footer><span>© 2026 ELORA PARFUMS</span><span>COMPOSED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a></footer>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <button class="overlay-dismiss" id="cartDismiss" aria-label="Close bag"></button>
+    <aside class="cart-drawer" aria-label="Shopping bag">
+      <div class="cart-head"><div><span class="mini-label">YOUR SELECTION</span><h2>The bag <em>(<span id="drawerCount">0</span>)</em></h2></div><button class="icon-close" id="cartClose" aria-label="Close bag">×</button></div>
+      <div class="cart-items" id="cartItems"><div class="empty-bag">Your bag is waiting for something memorable.</div></div>
+      <div class="cart-foot"><div class="cart-total"><span>SUBTOTAL</span><strong id="cartTotal">₹0</strong></div><p>Shipping calculated at checkout.</p><button class="button button-light checkout-button" id="checkoutButton">CONTINUE TO CHECKOUT <span>↗</span></button><small>DEMO STOREFRONT · CHECKOUT NOT CONNECTED</small></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
