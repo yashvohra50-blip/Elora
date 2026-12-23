@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="intro-screen" id="introScreen"><div class="intro-emblem">✧</div><div class="intro-wordmark">ELORA</div><div class="intro-subtitle">F R A G R A N C E S</div></div><div class="grain" aria-hidden="true"></div>
   <header class="topbar">
     <a class="wordmark" href="#home" aria-label="Elora home"><span class="wordmark-main">ELORA</span><span class="wordmark-sub">PARFUMS</span></a>
     <nav class="top-actions">
@@ -24,9 +24,9 @@
   <main id="home">
     <section class="hero" id="cabinetSection">
       <div class="hero-copy">
-        <p class="eyebrow reveal">THE ART OF BEING REMEMBERED</p>
-        <h1 class="hero-title reveal">Some things<br>stay <em>with you.</em></h1>
-        <p class="hero-description reveal">Fragrance is more than a first impression.<br>It is the part of you that lingers.</p>
+        <p class="eyebrow reveal">ELORA · FRAGRANCES</p>
+        <h1 class="hero-title reveal">A world of<br><em>quiet luxury.</em></h1>
+        <p class="hero-description reveal">Discover a fragrance that feels like it was always yours.</p>
         <a class="scroll-cue reveal" href="#collection"><span class="scroll-line"></span> DISCOVER THE COLLECTION</a>
       </div>
       <div class="cabinet-stage" id="cabinetStage">
@@ -49,7 +49,7 @@
           <div class="cabinet-base"></div>
         </div>
         <div class="cabinet-floor"></div>
-        <p class="cabinet-hint" id="cabinetHint">SELECT A FRAGRANCE TO BEGIN <span>↓</span></p>
+        <p class="cabinet-hint" id="cabinetHint">DISCOVER OUR COLLECTION <span>↓</span></p>
       </div>
       <div class="hero-index"><span>01</span><span class="index-rule"></span><span>04</span></div>
     </section>
@@ -91,7 +91,7 @@
     </section>
 
     <section class="collection section-pad" id="collection">
-      <div class="collection-top"><div><p class="eyebrow">FIND YOUR SIGNATURE</p><h2>The collection,<br><em>unfolded.</em></h2></div><p class="collection-note">Four distinct expressions.<br>One considered point of view.</p></div>
+      <div class="collection-top"><div><p class="eyebrow">THE ELORA FRAGRANCE WARDROBE</p><h2>Our collection,<br><em>curated.</em></h2></div><p class="collection-note">Four distinct expressions.<br>One considered point of view.</p></div>
       <div class="product-grid" id="productGrid">
         <button class="product-card selected" data-product="serein"><span class="product-visual visual-amber"><span class="product-bottle"><i></i></span><span class="product-number">01</span></span><span class="product-meta"><span><strong>Serein</strong><small>Fresh · Woody · Intimate</small></span><b>₹4,900</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
         <button class="product-card" data-product="solenne"><span class="product-visual visual-clear"><span class="product-bottle"><i></i></span><span class="product-number">02</span></span><span class="product-meta"><span><strong>Solenne</strong><small>Floral · Soft · Luminous</small></span><b>₹5,200</b></span><span class="product-select">EXPLORE FRAGRANCE ↗</span></button>
@@ -116,6 +116,6 @@
     </aside>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
