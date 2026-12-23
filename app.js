@@ -33,3 +33,39 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideCart()});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");observer.unobserve(entry.target)}}),{threshold:.14});
 $$(".chapter,.collection-top,.product-card").forEach(el=>observer.observe(el));
 setTimeout(()=>{openCabinet();cabinetHint.classList.add("hint-ready")},1050);
+
+const journeyChapters=[
+ {eyebrow:"CHAPTER 01 — ORIGIN",title:"It begins<br>with a <em>feeling.</em>",key:"origin",foot:"THE FIRST IMPRESSION"},
+ {eyebrow:"CHAPTER 02 — INGREDIENTS",title:"Nature,<br>in its <em>purest form.</em>",key:"ingredients",foot:"THE HEART OF THE SCENT"},
+ {eyebrow:"CHAPTER 03 — CRAFT",title:"Balanced<br>by <em>hand.</em>",key:"craft",foot:"THE ART OF COMPOSITION"},
+ {eyebrow:"CHAPTER 04 — THE FINISH",title:"Made to<br>be <em>yours.</em>",key:"finish",foot:"THE MEMORY THAT REMAINS"}
+];
+let activeJourneyStep=-1,journeyTick=false;
+function renderJourneyStep(index){
+ index=Math.max(0,Math.min(3,index));if(index===activeJourneyStep)return;activeJourneyStep=index;
+ const p=products[selected],chapter=journeyChapters[index];
+ $("#journeyEyebrow").textContent=chapter.eyebrow;
+ $("#journeyTitle").innerHTML=chapter.title;
+ $("#journeyDescription").textContent=p[chapter.key];
+ $("#journeyFoot").textContent=chapter.foot;
+ $("#journeyProductName").textContent=p.name.toUpperCase();
+ $("#journeyCounter").innerHTML=String(index+1).padStart(2,"0")+' <i>/</i> 04';
+ $("#journeyProgress").style.width=((index+1)*25)+"%";
+ $(".journey-image").forEach((el,i)=>el.classList.toggle("active",i===index));
+ $(".journey-step").forEach((el,i)=>{el.classList.toggle("active",i===index);el.setAttribute("aria-current",i===index?"step":"false")});
+}
+function journeyIndexFromScroll(){
+ const section=$("#creationJourney");if(!section)return;
+ const rect=section.getBoundingClientRect(),travel=section.offsetHeight-window.innerHeight;
+ const progress=Math.max(0,Math.min(0.999,( -rect.top)/Math.max(1,travel)));
+ renderJourneyStep(Math.floor(progress*4));
+}
+window.addEventListener("scroll",()=>{if(!journeyTick){journeyTick=true;requestAnimationFrame(()=>{journeyIndexFromScroll();journeyTick=false})}},{passive:true});
+window.addEventListener("resize",journeyIndexFromScroll);
+$(".journey-step").forEach(btn=>btn.addEventListener("click",()=>{
+ const section=$("#creationJourney"),index=Number(btn.dataset.step);
+ const target=section.getBoundingClientRect().top+window.scrollY+(section.offsetHeight-window.innerHeight)*(index/4);
+ window.scrollTo({top:target,behavior:"smooth"});
+}));
+
+renderJourneyStep(0);
