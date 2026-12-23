@@ -12,10 +12,10 @@ function money(n){return "₹"+n.toLocaleString("en-IN")}
 function openCabinet(){cabinetOpen=true;cabinet.classList.add("open");cabinetToggle.innerHTML='CLOSE CABINET <span class="toggle-mark">×</span>';cabinetHint.textContent="THE COLLECTION IS YOURS TO EXPLORE"}
 function closeCabinet(){cabinetOpen=false;cabinet.classList.remove("open");cabinetToggle.innerHTML='OPEN CABINET <span class="toggle-mark">+</span>';cabinetHint.textContent="A WORLD OF FRAGRANCE, BEHIND CLOSED DOORS"}
 cabinetToggle.addEventListener("click",()=>cabinetOpen?closeCabinet():openCabinet());
-function setProduct(id,scrollToStory=false){if(!products[id])return;selected=id;const p=products[id];$("#selectedName").textContent=p.name;$("#selectedNotes").textContent=p.notes;$("#selectedPrice").innerHTML=money(p.price)+' <span> / 50 ML</span>';$("#storyProductIndex").textContent=p.index;$("#originCopy").textContent=p.origin;$("#ingredientsCopy").textContent=p.ingredients;$("#craftCopy").textContent=p.craft;$("#finishCopy").textContent=p.finish;
+function setProduct(id,scrollToStory=false){if(!products[id])return;selected=id;const p=products[id];$("#selectedName").textContent=p.name;$("#selectedNotes").textContent=p.notes;$("#selectedPrice").innerHTML=money(p.price)+' <span> / 50 ML</span>';$("#storyProductIndex").textContent=p.index;
   $$("[data-product]").forEach(el=>el.classList.toggle("selected",el.dataset.product===id));$$(".cabinet-bottle").forEach(el=>el.classList.toggle("active",el.dataset.product===id));
   if(typeof renderJourneyStep==="function"){activeJourneyStep=-1;renderJourneyStep(0);}
-  if(scrollToStory){openCabinet();$("#story").scrollIntoView({behavior:"smooth",block:"start"});}
+  if(scrollToStory){openCabinet();$("#creationJourney").scrollIntoView({behavior:"smooth",block:"start"});}
 }
 $$(".cabinet-bottle").forEach(b=>b.addEventListener("click",()=>setProduct(b.dataset.product,true)));
 $$(".product-card").forEach(b=>b.addEventListener("click",()=>{setProduct(b.dataset.product,true);}));
@@ -33,7 +33,7 @@ function showToast(message){const t=$("#toast");t.textContent=message;t.classLis
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideCart()});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");observer.unobserve(entry.target)}}),{threshold:.14});
 $$(".chapter,.collection-top,.product-card").forEach(el=>observer.observe(el));
-setTimeout(()=>{openCabinet();cabinetHint.classList.add("hint-ready")},1050);
+setTimeout(()=>{openCabinet();cabinetHint.classList.add("hint-ready")},1050);\nconst intro=$("#introScreen");if(intro){intro.addEventListener("animationend",()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),3400)}
 
 const journeyChapters=[
  {eyebrow:"CHAPTER 01 — ORIGIN",title:"It begins<br>with a <em>feeling.</em>",key:"origin",foot:"THE FIRST IMPRESSION"},
@@ -65,7 +65,7 @@ window.addEventListener("scroll",()=>{if(!journeyTick){journeyTick=true;requestA
 window.addEventListener("resize",journeyIndexFromScroll);
 $(".journey-step").forEach(btn=>btn.addEventListener("click",()=>{
  const section=$("#creationJourney"),index=Number(btn.dataset.step);
- const target=section.getBoundingClientRect().top+window.scrollY+(section.offsetHeight-window.innerHeight)*(index/4);
+ const target=section.getBoundingClientRect().top+window.scrollY+(section.offsetHeight-window.innerHeight)*(index/4)+8;
  window.scrollTo({top:target,behavior:"smooth"});
 }));
 
