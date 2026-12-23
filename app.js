@@ -14,6 +14,7 @@ function closeCabinet(){cabinetOpen=false;cabinet.classList.remove("open");cabin
 cabinetToggle.addEventListener("click",()=>cabinetOpen?closeCabinet():openCabinet());
 function setProduct(id,scrollToStory=false){if(!products[id])return;selected=id;const p=products[id];$("#selectedName").textContent=p.name;$("#selectedNotes").textContent=p.notes;$("#selectedPrice").innerHTML=money(p.price)+' <span> / 50 ML</span>';$("#storyProductIndex").textContent=p.index;$("#originCopy").textContent=p.origin;$("#ingredientsCopy").textContent=p.ingredients;$("#craftCopy").textContent=p.craft;$("#finishCopy").textContent=p.finish;
   $$("[data-product]").forEach(el=>el.classList.toggle("selected",el.dataset.product===id));$$(".cabinet-bottle").forEach(el=>el.classList.toggle("active",el.dataset.product===id));
+  if(typeof renderJourneyStep==="function"){activeJourneyStep=-1;renderJourneyStep(0);}
   if(scrollToStory){openCabinet();$("#story").scrollIntoView({behavior:"smooth",block:"start"});}
 }
 $$(".cabinet-bottle").forEach(b=>b.addEventListener("click",()=>setProduct(b.dataset.product,true)));
