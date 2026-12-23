@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#11100e" />
-  <meta name="description" content="ELORA — a scent, a story, an experience. Discover a collection of considered fragrances." />
+  <meta name="description" content="ELORA Parfums — discover a considered fragrance collection through an immersive, chapter-led scent journey." /><meta property="og:title" content="ELORA — A scent. A story. An experience." /><meta property="og:description" content="Four considered fragrances. A story behind every note." /><meta property="og:type" content="website" /><meta name="color-scheme" content="dark" />
   <title>ELORA — A scent. A story. An experience.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,8 @@
   <header class="topbar">
     <a class="wordmark" href="#home" aria-label="Elora home"><span class="wordmark-main">ELORA</span><span class="wordmark-sub">PARFUMS</span></a>
     <nav class="top-actions">
-      <button class="text-button close-cabinet" id="cabinetToggle" type="button">CLOSE THE CABINET <span class="toggle-mark">↗</span></button>
-      <button class="cart-button" id="cartOpen" type="button" aria-label="Open shopping bag">BAG <span class="cart-count" id="cartCount">0</span></button>
+      <button class="text-button close-cabinet" id="cabinetToggle" type="button" aria-controls="cabinetStage" aria-expanded="false">CLOSE THE CABINET <span class="toggle-mark">↗</span></button>
+      <button class="cart-button" id="cartOpen" type="button" aria-label="Open shopping bag" aria-haspopup="dialog" aria-controls="cartOverlay">BAG <span class="cart-count" id="cartCount">0</span></button>
     </nav>
   </header>
 
@@ -118,8 +118,8 @@
 
   <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
     <button class="overlay-dismiss" id="cartDismiss" aria-label="Close bag"></button>
-    <aside class="cart-drawer" aria-label="Shopping bag">
-      <div class="cart-head"><div><span class="mini-label">YOUR SELECTION</span><h2>The bag <em>(<span id="drawerCount">0</span>)</em></h2></div><button class="icon-close" id="cartClose" aria-label="Close bag">×</button></div>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDialogTitle" aria-label="Shopping bag">
+      <div class="cart-head"><div><span class="mini-label">YOUR SELECTION</span><h2 id="cartDialogTitle">The bag <em>(<span id="drawerCount">0</span>)</em></h2></div><button class="icon-close" id="cartClose" aria-label="Close bag">×</button></div>
       <div class="cart-items" id="cartItems"><div class="empty-bag">Your bag is waiting for something memorable.</div></div>
       <div class="cart-foot"><div class="cart-total"><span>SUBTOTAL</span><strong id="cartTotal">₹0</strong></div><p>Shipping calculated at checkout.</p><button class="button button-light checkout-button" id="checkoutButton">CONTINUE TO CHECKOUT <span>↗</span></button><small>DEMO STOREFRONT · CHECKOUT NOT CONNECTED</small></div>
     </aside>
