@@ -183,3 +183,27 @@ button:focus-visible,a:focus-visible{outline:1px solid #d8b98b;outline-offset:5p
  .product-visual{height:260px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cabinet-door,.cabinet-bottle,.product-card:hover .product-visual{transition:none}}
+
+/* ELORA refinement sprint: scent atmosphere, cart usability and tactile detail */
+.journey-visuals{transition:filter .8s ease}
+.journey-visuals[data-scent="serein"]{filter:saturate(.9) sepia(.08)}
+.journey-visuals[data-scent="solenne"]{filter:saturate(.82) sepia(.2) hue-rotate(8deg) brightness(1.08)}
+.journey-visuals[data-scent="nocturne"]{filter:saturate(.65) hue-rotate(185deg) brightness(.78) contrast(1.08)}
+.journey-visuals[data-scent="figue"]{filter:saturate(.8) hue-rotate(62deg) brightness(.9)}
+.journey-image{background-color:#21170f}
+.journey-image:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(10,7,5,.12),transparent 52%,rgba(10,7,5,.18));pointer-events:none}
+.journey-copy{max-width:560px}.journey-copy>p:not(.eyebrow){max-width:420px}
+.journey-step{position:relative;transition:color .3s ease,transform .3s ease}.journey-step:hover{transform:translateX(4px)}
+.journey-step:focus-visible{outline:1px solid #d8b98b;outline-offset:6px}
+.cart-row{align-items:center}.cart-row-info{min-width:0}
+.quantity-control{display:inline-flex;align-items:center;gap:13px;margin:9px 0 4px;border:1px solid rgba(232,224,210,.2);padding:3px 8px}
+.quantity-control button{border:0;background:none;color:#e8d7bd;cursor:pointer;font-size:16px;line-height:1;padding:3px 5px}
+.quantity-control span{font-size:10px;min-width:10px;text-align:center}.remove-item{display:block}
+.empty-bag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:220px;color:#a99a86;padding:30px}
+.empty-bag-mark{font:38px var(--serif);color:#c5a77d}.empty-bag p{font:20px/1.4 var(--serif);max-width:230px}
+.empty-bag a{font-size:8px;letter-spacing:.16em;color:#d9bd94;text-decoration:none;border-bottom:1px solid rgba(217,189,148,.5);padding-bottom:7px}
+.product-card:focus-visible .product-visual{outline:1px solid #8b6b43;outline-offset:4px}
+.cabinet-bottle:focus-visible .bottle-shape{outline:1px solid #e1c18f;outline-offset:5px}
+@media(hover:hover){.product-card:hover .product-bottle{transform:translateY(-5px) scale(1.025)}.cabinet-bottle:hover .bottle-shape{filter:brightness(1.12)}}
+@media(max-width:700px){.top-actions{gap:12px}.cart-button{padding-left:12px}.journey-vignette{background:linear-gradient(90deg,rgba(13,8,5,.82),rgba(13,8,5,.35)),linear-gradient(0deg,rgba(10,6,4,.8),transparent 42%,rgba(10,6,4,.28))}.journey-topline{font-size:7px}.cart-row{grid-template-columns:56px 1fr auto;gap:12px}.cart-row>strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.journey-visuals,.journey-image,.journey-copy,.journey-step,.quantity-control button{transition:none!important;animation:none!important}}
