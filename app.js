@@ -9,8 +9,8 @@ const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s
 const cabinet=$(".cabinet"),cabinetToggle=$("#cabinetToggle"),cabinetHint=$("#cabinetHint");
 let cabinetOpen=false;let toastTimer;
 function money(n){return "₹"+n.toLocaleString("en-IN")}
-function openCabinet(){cabinetOpen=true;cabinet.classList.add("open");cabinetToggle.innerHTML='CLOSE THE CABINET <span class="toggle-mark">↗</span>';cabinetHint.textContent="THE COLLECTION IS YOURS TO EXPLORE"}
-function closeCabinet(){cabinetOpen=false;cabinet.classList.remove("open");cabinetToggle.innerHTML='OPEN THE CABINET <span class="toggle-mark">↗</span>';cabinetHint.textContent="A WORLD OF FRAGRANCE, BEHIND CLOSED DOORS"}
+function openCabinet(){cabinetOpen=true;cabinet.classList.add("open");cabinetToggle.innerHTML='CLOSE CABINET <span class="toggle-mark">×</span>';cabinetHint.textContent="THE COLLECTION IS YOURS TO EXPLORE"}
+function closeCabinet(){cabinetOpen=false;cabinet.classList.remove("open");cabinetToggle.innerHTML='OPEN CABINET <span class="toggle-mark">+</span>';cabinetHint.textContent="A WORLD OF FRAGRANCE, BEHIND CLOSED DOORS"}
 cabinetToggle.addEventListener("click",()=>cabinetOpen?closeCabinet():openCabinet());
 function setProduct(id,scrollToStory=false){if(!products[id])return;selected=id;const p=products[id];$("#selectedName").textContent=p.name;$("#selectedNotes").textContent=p.notes;$("#selectedPrice").innerHTML=money(p.price)+' <span> / 50 ML</span>';$("#storyProductIndex").textContent=p.index;$("#originCopy").textContent=p.origin;$("#ingredientsCopy").textContent=p.ingredients;$("#craftCopy").textContent=p.craft;$("#finishCopy").textContent=p.finish;
   $$("[data-product]").forEach(el=>el.classList.toggle("selected",el.dataset.product===id));$$(".cabinet-bottle").forEach(el=>el.classList.toggle("active",el.dataset.product===id));
@@ -32,4 +32,4 @@ function showToast(message){const t=$("#toast");t.textContent=message;t.classLis
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideCart()});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");observer.unobserve(entry.target)}}),{threshold:.14});
 $$(".chapter,.collection-top,.product-card").forEach(el=>observer.observe(el));
-openCabinet();setTimeout(()=>{cabinet.classList.add("open");cabinetOpen=true},700);setTimeout(()=>{cabinetHint.classList.add("hint-ready")},1800);
+setTimeout(()=>{openCabinet();cabinetHint.classList.add("hint-ready")},1050);
