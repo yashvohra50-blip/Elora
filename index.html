@@ -71,23 +71,32 @@
       </div>
     </section>
 
-    <section class="chapters" aria-label="How the fragrance is made">
-      <article class="chapter chapter-dark">
-        <div class="chapter-image image-origin"><div class="image-shade"></div><span class="image-stamp">01 / ORIGIN</span></div>
-        <div class="chapter-copy"><p class="eyebrow">CHAPTER ONE — THE ORIGIN</p><span class="chapter-number">01</span><h2>It begins<br>with a <em>feeling.</em></h2><p id="originCopy">A quiet morning, the first light through an open window. We begin with a feeling, then search the world for the ingredients that can hold it.</p><span class="chapter-foot">THE FIRST IMPRESSION</span></div>
-      </article>
-      <article class="chapter chapter-reverse">
-        <div class="chapter-image image-ingredients"><div class="image-shade"></div><span class="image-stamp">02 / INGREDIENTS</span></div>
-        <div class="chapter-copy"><p class="eyebrow">CHAPTER TWO — THE INGREDIENTS</p><span class="chapter-number">02</span><h2>Nature,<br>in its <em>purest form.</em></h2><p id="ingredientsCopy">Rare botanicals, gathered for their character. Each ingredient is chosen not to overpower, but to find its place in a composition.</p><span class="chapter-foot">THE HEART OF THE SCENT</span></div>
-      </article>
-      <article class="chapter chapter-dark">
-        <div class="chapter-image image-craft"><div class="image-shade"></div><span class="image-stamp">03 / CRAFT</span></div>
-        <div class="chapter-copy"><p class="eyebrow">CHAPTER THREE — THE CRAFT</p><span class="chapter-number">03</span><h2>Balanced<br>by <em>hand.</em></h2><p id="craftCopy">Notes are layered, tested and given time. The art is knowing what to add — and what to leave beautifully unsaid.</p><span class="chapter-foot">THE ART OF COMPOSITION</span></div>
-      </article>
-      <article class="chapter chapter-reverse">
-        <div class="chapter-image image-bottle"><div class="image-shade"></div><span class="image-stamp">04 / THE FINISH</span></div>
-        <div class="chapter-copy"><p class="eyebrow">CHAPTER FOUR — THE FINISH</p><span class="chapter-number">04</span><h2>Made to<br>be <em>yours.</em></h2><p id="finishCopy">The final expression is bottled with care. Not made for everyone. Made to become part of someone's story.</p><span class="chapter-foot">THE MEMORY THAT REMAINS</span></div>
-      </article>
+    <section class="chapters-scroll" id="creationJourney" aria-label="The creation journey">
+      <div class="journey-pin">
+        <div class="journey-visuals">
+          <div class="journey-image active image-origin" data-journey-image="0"></div>
+          <div class="journey-image image-ingredients" data-journey-image="1"></div>
+          <div class="journey-image image-craft" data-journey-image="2"></div>
+          <div class="journey-image image-bottle" data-journey-image="3"></div>
+          <div class="journey-vignette"></div>
+        </div>
+        <div class="journey-topline"><span>THE MAKING OF <b id="journeyProductName">SEREIN</b></span><span id="journeyCounter">01 <i>/</i> 04</span></div>
+        <div class="journey-content">
+          <div class="journey-copy">
+            <p class="eyebrow" id="journeyEyebrow">CHAPTER 01 — ORIGIN</p>
+            <h2 id="journeyTitle">It begins<br>with a <em>feeling.</em></h2>
+            <p id="journeyDescription">A quiet morning, the first light through an open window. We begin with a feeling, then search the world for the ingredients that can hold it.</p>
+            <span class="chapter-foot" id="journeyFoot">THE FIRST IMPRESSION</span>
+          </div>
+          <nav class="journey-steps" aria-label="Jump to a creation chapter">
+            <button class="journey-step active" data-step="0" type="button"><span>01</span><i></i><b>Origin</b></button>
+            <button class="journey-step" data-step="1" type="button"><span>02</span><i></i><b>Ingredients</b></button>
+            <button class="journey-step" data-step="2" type="button"><span>03</span><i></i><b>Craft</b></button>
+            <button class="journey-step" data-step="3" type="button"><span>04</span><i></i><b>Finish</b></button>
+          </nav>
+        </div>
+        <div class="journey-bottom"><span>SCROLL TO DISCOVER</span><div class="journey-progress"><i id="journeyProgress"></i></div><span>04 CHAPTERS</span></div>
+      </div>
     </section>
 
     <section class="collection section-pad" id="collection">
